@@ -1,235 +1,247 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="2.0"
-    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:tei="http://www.tei-c.org/ns/1.0"
-    exclude-result-prefixes="tei">
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</title>
+        <respStmt>
+          <resp>Encodage XML-TEI réalisé dans le cadre du cours du Master CCS (<orgName>Université Côte d'Azur</orgName>)</resp>
+          <name>[Nom de l'étudiant/e de Master 1 CCS]</name>
+        </respStmt>
+        <respStmt>
+          <resp>Direction scientifique et pédagogique</resp>
+          <persName>Gaëlle Le Dantec</persName>
+        </respStmt>
+      </titleStmt>
 
-    <xsl:output method="html" html-version="5.0" encoding="UTF-8" indent="yes"/>
+      <publicationStmt>
+        <publisher>
+          <orgName>Master CCS – Université Côte d'Azur</orgName>
+        </publisher>
+        <pubPlace>Nice</pubPlace>
+        <date when="2026">2026</date>
+        <availability status="restricted">
+          <p>Pour les droits de diffusion et de reproduction, contacter :
+            <persName>Gaëlle Le Dantec</persName>,
+            <orgName>CEPAM, UMR 7264</orgName>,
+            <address>
+              <street>24 avenue des Diables Bleus</street>,
+              <postCode>06300</postCode>
+              <settlement>Nice</settlement>
+            </address>.
+          </p>
+        </availability>
+      </publicationStmt>
 
-    <!-- Racine du document -->
-    <xsl:template match="/">
-        <html lang="fr">
-            <head>
-                <meta charset="UTF-8"/>
-                <title>
-                    <xsl:value-of select="//tei:titleStmt/tei:title"/>
-                </title>
-                <style>
-                    body {
-                        font-family: "Georgia", "Times New Roman", serif;
-                        line-height: 1.6;
-                        color: #222;
-                        background-color: #f8f7f4;
-                        margin: 0;
-                        padding: 2rem;
-                    }
-                    header {
-                        max-width: 1300px;
-                        margin: 0 auto 2rem auto;
-                        border-bottom: 2px solid #8b2635;
-                        padding-bottom: 1rem;
-                    }
-                    h1 {
-                        font-size: 1.5rem;
-                        color: #8b2635;
-                        margin-bottom: 0.3rem;
-                    }
-                    .meta {
-                        font-size: 0.9rem;
-                        color: #555;
-                        font-style: italic;
-                    }
-                    .container {
-                        display: grid;
-                        grid-template-columns: 1fr 1fr;
-                        gap: 2.5rem;
-                        max-width: 1300px;
-                        margin: 0 auto;
-                    }
-                    .colonne {
-                        background: #fff;
-                        padding: 2rem;
-                        border: 1px solid #ddd;
-                        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-                    }
-                    .colonne h2 {
-                        font-size: 1.2rem;
-                        text-transform: uppercase;
-                        letter-spacing: 0.05em;
-                        border-bottom: 1px solid #ccc;
-                        padding-bottom: 0.5rem;
-                        margin-top: 0;
-                        color: #333;
-                    }
-                    .folio-header {
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        background: #f0eee9;
-                        padding: 0.5rem 1rem;
-                        margin-bottom: 1.5rem;
-                        font-size: 0.85rem;
-                        border-left: 3px solid #8b2635;
-                    }
-                    .acte {
-                        margin-bottom: 1.5rem;
-                        padding-bottom: 1rem;
-                        border-bottom: 1px dashed #e0e0e0;
-                    }
-                    /* Styles spécifiques à la vue diplomatique */
-                    .diplomatique .acte {
-                        display: grid;
-                        grid-template-columns: 3fr 1fr;
-                        gap: 1rem;
-                    }
-                    .marge {
-                        font-size: 0.85rem;
-                        color: #555;
-                        border-left: 2px solid #ccc;
-                        padding-left: 0.75rem;
-                    }
-                    .abbr {
-                        border-bottom: 1px dotted #8b2635;
-                        cursor: help;
-                    }
-                    /* Styles spécifiques à la vue modernisée */
-                    .modernisee .acte-titre {
-                        font-weight: bold;
-                        font-size: 0.9rem;
-                        color: #8b2635;
-                        margin-bottom: 0.3rem;
-                    }
-                    .badge-peste {
-                        display: inline-block;
-                        background: #8b2635;
-                        color: #fff;
-                        font-size: 0.75rem;
-                        padding: 0.1rem 0.4rem;
-                        border-radius: 3px;
-                        margin-left: 0.5rem;
-                        font-family: sans-serif;
-                    }
-                    .persName { font-weight: 600; }
-                    .placeName { font-style: italic; color: #2a5d67; }
-                    .signed { font-style: italic; }
-                </style>
-            </head>
-            <body>
-                <header>
-                    <h1><xsl:value-of select="//tei:titleStmt/tei:title"/></h1>
-                    <div class="meta">
-                        Source : <xsl:value-of select="//tei:msIdentifier/tei:repository"/> —
-                        <xsl:value-of select="//tei:msIdentifier/tei:idno"/>
-                        (Folio <xsl:value-of select="//tei:pb/@n"/>)
-                    </div>
-                </header>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>France</country>
+            <settlement>Marseille</settlement>
+            <repository>Archives départementales des Bouches-du-Rhône</repository>
+            <collection>Registres paroissiaux de la commune de Rognac</collection>
+            <idno>202 E 247-6</idno>
+          </msIdentifier>
+          <msContents>
+            <summary>Registre paroissial de décès de la commune de <placeName>Rognac</placeName> couvrant les années <date from="1719" to="1720">1719-1720</date>. Le folio <locus>9r</locus> (reproduit et encodé ici) consigne les décès survenus du <date when="1720-09-17">17 septembre</date> au <date when="1720-10-02">2 octobre 1720</date>.</summary>
+          </msContents>
+          <physDesc>
+            <objectDesc form="codex">
+              <supportDesc material="paper">
+                <support>Papier timbré de la <orgName>Généralité d'Aix</orgName> avec timbre fiscal en tête de folio.</support>
+                <extent>
+                  <measure type="folio" quantity="12">12 folios</measure>
+                </extent>
+              </supportDesc>
+            </objectDesc>
+            <handDesc>
+              <handNote xml:id="h_aubert" scribe="Aubert" medium="ink">Main du prieur-curé Aubert, encre brune.</handNote>
+            </handDesc>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace><placeName>Rognac</placeName> (commune située à une vingtaine de kilomètres au nord de <placeName>Marseille</placeName>, sur la rive orientale de l'<geogName>étang de Berre</geogName>)</origPlace>
+              <origDate from="1719" to="1720">1719-1720</origDate>
+            </origin>
+          </history>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
 
-                <main class="container">
-                    <!-- COLONNE 1 : ÉDITION SEMI-DIPLOMATIQUE -->
-                    <section class="colonne diplomatique">
-                        <h2>1. Édition semi-diplomatique</h2>
-                        <div class="folio-header">
-                            <span><xsl:apply-templates select="//tei:fw[@place='top-left']" mode="diplomatique"/></span>
-                            <span><strong>[<xsl:value-of select="//tei:stamp/text()[1]"/>]</strong></span>
-                            <span><xsl:apply-templates select="//tei:fw[@place='top-right']" mode="diplomatique"/></span>
-                        </div>
-                        <xsl:apply-templates select="//tei:div[@type='acte']" mode="diplomatique"/>
-                    </section>
+    <!-- Description du projet de recherche et taxonomie analytique -->
+    <encodingDesc>
+      <projectDesc>
+        <p>L'édition électronique des registres de décès de 1720 des communes du pourtour de l'<geogName>étang de Berre</geogName> s'inscrit dans un projet d'étude de l'<orgName><choice><abbr>INED</abbr><expan>Institut National d'Études Démographiques</expan></choice></orgName> sur l'extension de la peste de <placeName>Marseille</placeName> à cet espace géographique : déterminer quand les premiers décès clairement identifiés comme liés à la peste sont survenus, dans quelle commune en premier, et comment et avec quelle rapidité l'épidémie s'est répandue de commune à commune autour de l'<geogName>étang de Berre</geogName>. Ce travail d'encodage entre dans le cadre d'un cours du Master CCS de l'<orgName>Université Côte d'Azur</orgName>.</p>
+      </projectDesc>
 
-                    <!-- COLONNE 2 : ÉDITION CRITIQUE MODERNISÉE -->
-                    <section class="colonne modernisee">
-                        <h2>2. Édition critique modernisée</h2>
-                        <div class="folio-header">
-                            <span>En-tête : <em>Tempus pestilentie</em> (« Temps de peste »)</span>
-                            <span>Papier timbré : Généralité d'Aix</span>
-                        </div>
-                        <xsl:apply-templates select="//tei:div[@type='acte']" mode="modernisee"/>
-                    </section>
-                </main>
-            </body>
-        </html>
-    </xsl:template>
+      <classDecl>
+        <taxonomy xml:id="typologie_peste_1720">
+          <category xml:id="deces_ordinaire">
+            <catDesc>Décès sans mention explicite de contagion</catDesc>
+          </category>
+          <category xml:id="deces_peste">
+            <catDesc>Décès attribué au « mal contagieux » (peste de Provence de 1720)</catDesc>
+          </category>
+          <category xml:id="inhumation_cimetiere">
+            <catDesc>Inhumation dans le cimetière paroissial</catDesc>
+          </category>
+          <category xml:id="inhumation_urgence">
+            <catDesc>Inhumation d'urgence hors du cimetière (vigne, champ, propriété rurale)</catDesc>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+  </teiHeader>
 
-    <!-- =================================================================== -->
-    <!-- MODE 1 : ÉDITION SEMI-DIPLOMATIQUE                                  -->
-    <!-- =================================================================== -->
+  <text>
+    <body>
+      <pb n="9r" facs="image_009a69.jpg"/>
 
-    <xsl:template match="tei:div[@type='acte']" mode="diplomatique">
-        <article class="acte">
-            <div class="corps">
-                <xsl:apply-templates select="tei:p" mode="diplomatique"/>
-            </div>
-            <aside class="marge">
-                <xsl:apply-templates select="tei:note[@type='marginal']" mode="diplomatique"/>
-            </aside>
-        </article>
-    </xsl:template>
+      <!-- En-tête de page et timbre fiscal -->
+      <fw type="header" place="top-left" xml:lang="la">1 <lb/>Tempus</fw>
+      <stamp type="fiscal" place="top-center">GEN(ERALITÉ) D'AIX <desc>Armoiries royales à fleur de lys, devise SOLI [DEO] IND[IVISO]</desc></stamp>
+      <fw type="header" place="top-right" xml:lang="la">2 <lb/>pestilentie.</fw>
 
-    <!-- Sauts de ligne matérialisés par un retour à la ligne HTML et une barre oblique -->
-    <xsl:template match="tei:lb" mode="diplomatique">
-        <xsl:if test="position() &gt; 1">
-            <xsl:text> /</xsl:text><br/>
-        </xsl:if>
-    </xsl:template>
+      <!-- ACTE 1 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_17" ana="#deces_ordinaire #inhumation_cimetiere">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_jean"><forename>Jean</forename>
+          <lb/><surname>Goyran</surname>
+          <lb/><addName type="nick">dit Seignor</addName></persName>
+        </note>
+        <p>
+          <lb/>L'an <date when="1720-09-17">mil sept cent vingt et le
+          <lb/>dix sept septembre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice> <persName xml:id="goyran_jean"><forename>Jean</forename>
+          <lb/><surname>Goyran</surname> <addName type="nick">dit Seignor</addName></persName> âgé d'environ <measure type="age" quantity="30" unit="year">trente ans</measure>
+          <lb/>et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans le <placeName type="cimetiere">cimetiere de cette
+          <lb/>paroisse</placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <!-- Choix éditorial : on retient <orig> et <abbr> -->
-    <xsl:template match="tei:choice" mode="diplomatique">
-        <xsl:apply-templates select="tei:orig | tei:abbr" mode="diplomatique"/>
-    </xsl:template>
+      <!-- ACTE 2 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_19" ana="#deces_ordinaire #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#perin_joseph"><forename>Joseph</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-19">dix neuf septembre</date> est <choice><orig>dece<lb break="no"/>dé</orig><reg>décédé</reg></choice> <persName xml:id="perin_joseph"><forename>Joseph</forename> <surname>Perin</surname></persName> âgé de <measure type="age" quantity="6" unit="month">six mois</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli
+          <lb/>dans sa <placeName type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <xsl:template match="tei:abbr" mode="diplomatique">
-        <span class="abbr" title="Développement : {../tei:expan}">
-            <xsl:apply-templates mode="diplomatique"/>
-        </span>
-    </xsl:template>
+      <!-- ACTE 3 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_22" ana="#deces_ordinaire #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#perin_marie"><forename>Marie</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-22">vingt deux septembre</date> morte
+          <lb/><persName xml:id="perin_marie"><forename>Marie</forename> <surname>Perin</surname></persName> âgée de <measure type="age" quantity="3.6" unit="year">trois ans sept mois et cinq
+          <lb/>jours</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans la même <placeName type="lieu-dit">vigne</placeName>.
+          <lb/><signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <xsl:template match="tei:signed" mode="diplomatique">
-        <span class="signed"><xsl:apply-templates mode="diplomatique"/></span>
-    </xsl:template>
+      <!-- ACTE 4 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_24" ana="#deces_ordinaire #inhumation_cimetiere">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#reynaud_marie_rose"><forename>Marie</forename>
+          <lb/><forename>Rose</forename>
+          <lb/><surname>Reynaud</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-24">vingt quatre septembre</date> est
+          <lb/><choice><orig>decedée</orig><reg>décédée</reg></choice> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans le <placeName type="cimetiere">cimetiere de
+          <lb/>cette paroisse</placeName> <persName xml:id="reynaud_marie_rose"><forename>Marie</forename> <forename>Rose</forename> <surname>Reynaud</surname></persName> fille de
+          <lb/><persName xml:id="reynaud_joseph"><roleName><choice><abbr>Sr</abbr><expan>Sieur</expan></choice></roleName> <forename>Joseph</forename> <surname>Reynaud</surname> <roleName><choice><abbr>me</abbr><expan>maître</expan></choice> chirurgien</roleName></persName> âgée de <measure type="age" quantity="16" unit="month">seize
+          <lb/>mois</measure>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <!-- =================================================================== -->
-    <!-- MODE 2 : ÉDITION CRITIQUE MODERNISÉE                                -->
-    <!-- =================================================================== -->
+      <!-- ACTE 5 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_26" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_joseph_job"><forename>Joseph</forename>
+          <lb/><surname>Goyran</surname>
+          <lb/><addName type="nick">dit Job</addName></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-26">vingt six septembre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice>
+          <lb/>du <rs type="cause-deces" key="peste">mal contagieux</rs> <persName xml:id="goyran_joseph_job"><forename>Joseph</forename> <surname>Goyran</surname> <addName type="nick">Caballon</addName> <addName type="nick">dit
+          <lb/>Job</addName></persName> âgé d'environ <measure type="age" quantity="30" unit="year">trente ans</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans
+          <lb/>sa <placeName type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <xsl:template match="tei:div[@type='acte']" mode="modernisee">
-        <article class="acte">
-            <div class="acte-titre">
-                Acte n° <xsl:number count="tei:div[@type='acte']" format="1"/> —
-                <xsl:value-of select="tei:p/tei:date/@when"/>
-                <xsl:if test="contains(@ana, '#deces_peste')">
-                    <span class="badge-peste">Mal contagieux (Peste)</span>
-                </xsl:if>
-            </div>
-            <div class="corps">
-                <xsl:apply-templates select="tei:p" mode="modernisee"/>
-            </div>
-        </article>
-    </xsl:template>
+      <!-- ACTE 6 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_28" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#perin_jacques"><forename>Jacques</forename>
+          <lb/><surname>Perin</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-28">vingt huit septembre</date> est <choice><orig>dece<lb break="no"/>dé</orig><reg>décédé</reg></choice> du <rs type="cause-deces" key="peste">mal contagieux</rs> <persName xml:id="perin_jacques"><forename>Jacques</forename> <surname>Perin</surname></persName> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> âgé d'environ
+          <lb/><measure type="age" quantity="45" unit="year">quarante cinq ans</measure>, et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans sa
+          <lb/><placeName type="lieu-dit">vigne près du <choice><orig>puis</orig><reg>puits</reg></choice></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <!-- Gestion intelligente des sauts de ligne : suppression si coupure de mot (break="no") -->
-    <xsl:template match="tei:lb" mode="modernisee">
-        <xsl:choose>
-            <xsl:when test="@break='no'"/>
-            <xsl:otherwise><xsl:text> </xsl:text></xsl:otherwise>
-        </xsl:choose>
-    </xsl:template>
+      <!-- ACTE 7 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_30_a" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Morte
+          <lb/><persName ref="#barbe_catherine"><forename>Catherine</forename>
+          <lb/><surname>Barbe</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-09-30">trente septembre</date> morte <persName xml:id="barbe_catherine"><forename>Ca<lb break="no"/>therine</forename> <surname>Barbe</surname> <addName type="nick">dite Cucuronde</addName></persName> épouse de <persName xml:id="leirand_joseph"><forename>Joseph</forename>
+          <lb/><surname>Leirand</surname> <addName type="nick">Camus</addName></persName> âgée de <measure type="age" quantity="55" unit="year"><choice><abbr>cinqte</abbr><expan>cinquante</expan></choice> cinq ans</measure> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> et a <choice><orig>eté</orig><reg>été</reg></choice> ensevelie dans
+          <lb/>la <placeName type="lieu-dit">vigne au dessus de la <geogName type="glaciere">glaciere</geogName></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <!-- Choix éditorial : on retient <reg> et <expan> -->
-    <xsl:template match="tei:choice" mode="modernisee">
-        <xsl:apply-templates select="tei:reg | tei:expan" mode="modernisee"/>
-    </xsl:template>
+      <!-- ACTE 8 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_09_30_b" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#veran_antoine"><forename>Antoine</forename>
+          <lb/><surname>Veran</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an et jour que dessus est <choice><orig>decedé</orig><reg>décédé</reg></choice> du <rs type="cause-deces" key="peste">mal conta<lb break="no"/>gieux</rs> <persName xml:id="veran_antoine"><forename>Antoine</forename> <surname>Veran</surname></persName> âgé de <measure type="age" quantity="50" unit="year"><choice><abbr>cinqte</abbr><expan>cinquante</expan></choice> ans</measure> après avoir
+          <lb/>reçu les <rs type="rituel">sacremens de l'Eglise</rs> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli
+          <lb/>dans le <placeName type="lieu-dit">ferrage allans a <settlement>Fauconniere</settlement></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <!-- Mise en valeur sémantique des entités nommées -->
-    <xsl:template match="tei:persName" mode="modernisee">
-        <span class="persName"><xsl:apply-templates mode="modernisee"/></span>
-    </xsl:template>
+      <!-- ACTE 9 -->
+      <div type="acte" subtype="sepulture" xml:id="acte_1720_10_02" ana="#deces_peste #inhumation_urgence">
+        <note type="marginal" place="margin-right">
+          <lb/>Mort
+          <lb/><persName ref="#goyran_esprit_andre"><forename>Esprit</forename>
+          <lb/><forename>André</forename>
+          <lb/><surname>Goyran</surname></persName>
+        </note>
+        <p>
+          <lb/>L'an que dessus et le <date when="1720-10-02">deux octobre</date> est <choice><orig>decedé</orig><reg>décédé</reg></choice> du
+          <lb/><rs type="cause-deces" key="peste">mal contagieux</rs> <persName xml:id="goyran_esprit_andre"><forename>Esprit</forename> <forename>André</forename> <surname>Goyran</surname></persName> fils de <persName xml:id="goyran_joseph_quiden"><forename>Joseph</forename> <addName type="nick">dit
+          <lb/>Quiden</addName></persName> âgé de <measure type="age" quantity="5.3" unit="year">cinq ans quatre mois</measure> et a <choice><orig>eté</orig><reg>été</reg></choice> enseveli dans
+          <lb/>la <placeName type="lieu-dit">terre de <persName xml:id="thomassin_abbe"><roleName><choice><abbr>M</abbr><expan>Monsieur</expan></choice> l'abbé</roleName> de <surname>Thomassin</surname></persName> au dessus des
+          <lb/><geogName type="bergerie">Jassels</geogName> de <settlement>Goyrans</settlement></placeName>. <signed><persName ref="#curé_aubert"><surname>Aubert</surname>, <roleName>curé</roleName></persName></signed>.
+        </p>
+      </div>
 
-    <xsl:template match="tei:placeName" mode="modernisee">
-        <span class="placeName"><xsl:apply-templates mode="modernisee"/></span>
-    </xsl:template>
-
-    <xsl:template match="tei:signed" mode="modernisee">
-        <span class="signed"><xsl:apply-templates mode="modernisee"/></span>
-    </xsl:template>
-
-</xsl:stylesheet>
+    </body>
+  </text>
+</TEI>

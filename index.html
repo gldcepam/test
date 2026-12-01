@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registre paroissial de Rognac (sépultures, septembre-octobre 1720) : édition numérique</title>
+    <title>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</title>
     <style>
         :root {
             --primary: #8b2635;
@@ -23,23 +23,32 @@
             margin: 0;
             padding: 2rem;
         }
-        header {
+        header, footer {
             max-width: 1360px;
             margin: 0 auto 1.5rem auto;
+        }
+        header {
             border-bottom: 2px solid var(--primary);
-            padding-bottom: 1rem;
+            padding-bottom: 1.2rem;
         }
         h1 {
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             color: var(--primary);
-            margin: 0 0 0.4rem 0;
+            margin: 0 0 0.5rem 0;
         }
-        .meta {
-            font-size: 0.92rem;
-            color: var(--muted);
-            font-style: italic;
+        .meta-source {
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.6rem;
         }
-        /* Barre d'outils pédagogique interactive */
+        .meta-projet {
+            background: #f0eee9;
+            border-left: 3px solid var(--secondary);
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            color: #333;
+            margin-top: 0.8rem;
+        }
         .toolbar {
             max-width: 1360px;
             margin: 0 auto 1.5rem auto;
@@ -85,7 +94,6 @@
         .dot-place { width: 10px; height: 10px; background: var(--secondary); border-radius: 50%; display: inline-block; }
         .dot-peste { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; display: inline-block; }
 
-        /* Grille multi-vues */
         .container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -130,7 +138,6 @@
         }
         .acte.hidden { display: none !important; }
 
-        /* Vue semi-diplomatique */
         .diplomatique .acte {
             display: grid;
             grid-template-columns: 3fr 1.1fr;
@@ -148,7 +155,6 @@
             background-color: #fdf6f6;
         }
 
-        /* Vue critique modernisée */
         .modernisee .acte-titre {
             font-weight: bold;
             font-size: 0.9rem;
@@ -181,6 +187,13 @@
         .placeName { font-style: italic; color: var(--secondary); }
         .signed { font-style: italic; }
 
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ccc;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
         @media (max-width: 960px) {
             .container { grid-template-columns: 1fr; }
         }
@@ -189,9 +202,12 @@
 <body>
 
 <header>
-    <h1>Registre paroissial de Rognac (sépultures, septembre–octobre 1720) : édition numérique</h1>
-    <div class="meta">
-        Source : Archives départementales des Bouches-du-Rhône — Commune de Rognac, BMS 1720 (Folio 1r) | Encodage XML-TEI P5 &amp; transformation XSLT
+    <h1>Registre paroissial de décès de Rognac (1719-1720), fol. 9r (17 septembre – 2 octobre 1720) : édition numérique</h1>
+    <div class="meta-source">
+        <strong>Source archivistique :</strong> Archives départementales des Bouches-du-Rhône — Registres paroissiaux de la commune de Rognac, cote <strong>202 E 247-6</strong> (12 folios ; <strong>Folio 9r</strong>).
+    </div>
+    <div class="meta-projet">
+        <strong>Contexte scientifique :</strong> L'édition électronique des registres de décès de 1720 des communes du pourtour de l'étang de Berre s'inscrit dans un projet d'étude de l'INED (Institut National d'Études Démographiques) sur l'extension de la peste de Marseille à cet espace géographique : déterminer quand les premiers décès clairement identifiés comme liés à la peste sont survenus, dans quelle commune en premier, et comment et avec quelle rapidité l'épidémie s'est répandue de commune à commune autour de l'étang de Berre. Ce travail d'encodage entre dans le cadre d'un cours du Master CCS de l'Université Côte d'Azur.
     </div>
 </header>
 
@@ -205,7 +221,7 @@
     <div class="toolbar-group">
         <strong>Filtre analytique (<code>@ana</code>) :</strong>
         <button id="btn-all" class="active" onclick="filterActes('all')">Tous les actes (9)</button>
-        <button id="btn-peste" onclick="filterActes('peste')">Décés de peste uniquement (5)</button>
+        <button id="btn-peste" onclick="filterActes('peste')">Décès de peste uniquement (5)</button>
     </div>
     <div class="legend">
         <span><i class="dot-pers"></i> Personne (<code>&lt;persName&gt;</code>)</span>
@@ -216,11 +232,9 @@
 
 <main id="main-grid" class="container">
 
-    <!-- =================================================================== -->
-    <!-- COLONNE 1 : ÉDITION SEMI-DIPLOMATIQUE                               -->
-    <!-- =================================================================== -->
+    <!-- COLONNE 1 : ÉDITION SEMI-DIPLOMATIQUE -->
     <section class="colonne diplomatique">
-        <h2>1. Édition semi-diplomatique</h2>
+        <h2>1. Édition semi-diplomatique (fol. 9r)</h2>
         <div class="folio-header">
             <span>1 /<br><em>Tempus</em></span>
             <span><strong>[GEN(ERALITÉ) D'AIX]</strong></span>
@@ -349,11 +363,9 @@
         </article>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- COLONNE 2 : ÉDITION CRITIQUE MODERNISÉE                             -->
-    <!-- =================================================================== -->
+    <!-- COLONNE 2 : ÉDITION CRITIQUE MODERNISÉE -->
     <section class="colonne modernisee">
-        <h2>2. Édition critique modernisée</h2>
+        <h2>2. Édition critique modernisée (fol. 9r)</h2>
         <div class="folio-header">
             <span>En-tête : <em>Tempus pestilentie</em> (« Temps de peste »)</span>
             <span>Papier timbré : Généralité d'Aix</span>
@@ -374,7 +386,7 @@
         <article class="acte" data-ana="ordinaire">
             <div class="acte-titre">
                 Acte n° 2 — 1720-09-19
-                <span class="badge-lieu">Inhumation rurale (vigne)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
             </div>
             <div class="corps">
                 L'an que dessus et le dix neuf septembre est décédé <span class="persName">Joseph Perin</span> âgé de six mois et a été enseveli dans sa <span class="placeName">vigne près du puits</span>. <span class="signed">Aubert, curé</span>.
@@ -385,7 +397,7 @@
         <article class="acte" data-ana="ordinaire">
             <div class="acte-titre">
                 Acte n° 3 — 1720-09-22
-                <span class="badge-lieu">Inhumation rurale (vigne)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
             </div>
             <div class="corps">
                 L'an que dessus et le vingt deux septembre morte <span class="persName">Marie Perin</span> âgée de trois ans sept mois et cinq jours et a été ensevelie dans la même <span class="placeName">vigne</span>. <span class="signed">Aubert, curé</span>.
@@ -465,6 +477,18 @@
     </section>
 
 </main>
+
+<footer>
+    <p>
+        <strong>Responsabilité éditoriale :</strong>
+        Encodage XML-TEI réalisé dans le cadre du cours du Master CCS (Université Côte d'Azur) : <em>[Nom de l'étudiant/e de Master 1 CCS]</em>.
+        Direction scientifique et pédagogique : <em>Gaëlle Le Dantec</em>.
+    </p>
+    <p>
+        <strong>Droits et reproduction :</strong>
+        Pour les droits de diffusion et de reproduction, contacter : Gaëlle Le Dantec, CEPAM, UMR 7264, 24 avenue des Diables Bleus, 06300 Nice.
+    </p>
+</footer>
 
 <script>
     function setView(mode) {
