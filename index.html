@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registre paroissial de Rognac (sépultures, septembre-octobre 1720) : édition numérique</title>
+    <style>
+        :root {
+            --primary: #8b2635;
+            --secondary: #2a5d67;
+            --bg: #f8f7f4;
+            --card: #ffffff;
+            --text: #222222;
+            --muted: #555555;
+            --border: #dddddd;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Georgia", "Times New Roman", serif;
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 2rem;
+        }
+        header {
+            max-width: 1360px;
+            margin: 0 auto 1.5rem auto;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1rem;
+        }
+        h1 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin: 0 0 0.4rem 0;
+        }
+        .meta {
+            font-size: 0.92rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+        /* Barre d'outils pédagogique interactive */
+        .toolbar {
+            max-width: 1360px;
+            margin: 0 auto 1.5rem auto;
+            background: var(--card);
+            padding: 0.8rem 1.2rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.88rem;
+        }
+        .toolbar-group {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #f0eee9;
+            border: 1px solid #ccc;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.15s ease;
+        }
+        button:hover { background: #e4e0d8; }
+        button.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .legend {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+        .dot-pers { width: 10px; height: 10px; background: #1a1a1a; border-radius: 50%; display: inline-block; }
+        .dot-place { width: 10px; height: 10px; background: var(--secondary); border-radius: 50%; display: inline-block; }
+        .dot-peste { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; display: inline-block; }
+
+        /* Grille multi-vues */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+        .container.single-diplo { grid-template-columns: 1fr; max-width: 850px; }
+        .container.single-diplo .modernisee { display: none; }
+        .container.single-mod { grid-template-columns: 1fr; max-width: 850px; }
+        .container.single-mod .diplomatique { display: none; }
+
+        .colonne {
+            background: var(--card);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .colonne h2 {
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            color: #333;
+        }
+        .folio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0eee9;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--primary);
+        }
+        .acte {
+            margin-bottom: 1.4rem;
+            padding-bottom: 1.1rem;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        .acte.hidden { display: none !important; }
+
+        /* Vue semi-diplomatique */
+        .diplomatique .acte {
+            display: grid;
+            grid-template-columns: 3fr 1.1fr;
+            gap: 1rem;
+        }
+        .marge {
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-left: 2px solid #ccc;
+            padding-left: 0.75rem;
+        }
+        .abbr {
+            border-bottom: 1px dotted var(--primary);
+            cursor: help;
+            background-color: #fdf6f6;
+        }
+
+        /* Vue critique modernisée */
+        .modernisee .acte-titre {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .badge-peste {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 0.12rem 0.45rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .badge-lieu {
+            display: inline-block;
+            background: #eef4f5;
+            color: var(--secondary);
+            border: 1px solid #c5dce0;
+            font-size: 0.72rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+        .persName { font-weight: 600; color: #111; }
+        .placeName { font-style: italic; color: var(--secondary); }
+        .signed { font-style: italic; }
+
+        @media (max-width: 960px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Registre paroissial de Rognac (sépultures, septembre–octobre 1720) : édition numérique</h1>
+    <div class="meta">
+        Source : Archives départementales des Bouches-du-Rhône — Commune de Rognac, BMS 1720 (Folio 1r) | Encodage XML-TEI P5 &amp; transformation XSLT
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="toolbar-group">
+        <strong>Affichage :</strong>
+        <button id="btn-both" class="active" onclick="setView('both')">Vue parallèle (2 états)</button>
+        <button id="btn-diplo" onclick="setView('single-diplo')">Semi-diplomatique seule</button>
+        <button id="btn-mod" onclick="setView('single-mod')">Critique modernisée seule</button>
+    </div>
+    <div class="toolbar-group">
+        <strong>Filtre analytique (<code>@ana</code>) :</strong>
+        <button id="btn-all" class="active" onclick="filterActes('all')">Tous les actes (9)</button>
+        <button id="btn-peste" onclick="filterActes('peste')">Décés de peste uniquement (5)</button>
+    </div>
+    <div class="legend">
+        <span><i class="dot-pers"></i> Personne (<code>&lt;persName&gt;</code>)</span>
+        <span><i class="dot-place"></i> Lieu (<code>&lt;placeName&gt;</code>)</span>
+        <span><i class="dot-peste"></i> Mal contagieux</span>
+    </div>
+</div>
+
+<main id="main-grid" class="container">
+
+    <!-- =================================================================== -->
+    <!-- COLONNE 1 : ÉDITION SEMI-DIPLOMATIQUE                               -->
+    <!-- =================================================================== -->
+    <section class="colonne diplomatique">
+        <h2>1. Édition semi-diplomatique</h2>
+        <div class="folio-header">
+            <span>1 /<br><em>Tempus</em></span>
+            <span><strong>[GEN(ERALITÉ) D'AIX]</strong></span>
+            <span>2 /<br><em>pestilentie.</em></span>
+        </div>
+
+        <!-- Acte 1 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an mil sept cent vingt et le /<br>
+                dix sept septembre est decedé Jean /<br>
+                Goyran dit Seignor âgé d'environ trente ans /<br>
+                et a eté enseveli dans le cimetiere de cette /<br>
+                paroisse. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Jean /<br>Goyran /<br>dit Seignor
+            </aside>
+        </article>
+
+        <!-- Acte 2 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le dix neuf septembre est dece /<br>
+                dé Joseph Perin âgé de six mois et a eté enseveli /<br>
+                dans sa vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Joseph /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 3 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le vingt deux septembre morte /<br>
+                Marie Perin âgée de trois ans sept mois et cinq /<br>
+                jours et a eté ensevelie dans la même vigne. /<br>
+                <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Marie /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 4 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="corps">
+                L'an que dessus et le vingt quatre septembre est /<br>
+                decedée et a eté ensevelie dans le cimetiere de /<br>
+                cette paroisse Marie Rose Reynaud fille de /<br>
+                <span class="abbr" title="Développement : Sieur">Sr</span> Joseph Reynaud <span class="abbr" title="Développement : maître">me</span> chirurgien âgée de seize /<br>
+                mois. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Marie /<br>Rose /<br>Reynaud
+            </aside>
+        </article>
+
+        <!-- Acte 5 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le vingt six septembre est decedé /<br>
+                du mal contagieux Joseph Goyran Caballon dit /<br>
+                Job âgé d'environ trente ans et a eté enseveli dans /<br>
+                sa vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Joseph /<br>Goyran /<br>dit Job
+            </aside>
+        </article>
+
+        <!-- Acte 6 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le vingt huit septembre est dece /<br>
+                dé du mal contagieux Jacques Perin après avoir /<br>
+                reçu les sacremens de l'Eglise âgé d'environ /<br>
+                quarante cinq ans, et a eté enseveli dans sa /<br>
+                vigne près du puis. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Jacques /<br>Perin
+            </aside>
+        </article>
+
+        <!-- Acte 7 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le trente septembre morte Ca /<br>
+                therine Barbe dite Cucuronde épouse de Joseph /<br>
+                Leirand Camus âgée de <span class="abbr" title="Développement : cinquante">cinqte</span> cinq ans après avoir /<br>
+                reçu les sacremens de l'Eglise et a eté ensevelie dans /<br>
+                la vigne au dessus de la glaciere. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Morte /<br>Catherine /<br>Barbe
+            </aside>
+        </article>
+
+        <!-- Acte 8 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an et jour que dessus est decedé du mal conta /<br>
+                gieux Antoine Veran âgé de <span class="abbr" title="Développement : cinquante">cinqte</span> ans après avoir /<br>
+                reçu les sacremens de l'Eglise et a eté enseveli /<br>
+                dans le ferrage allans a Fauconniere. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Antoine /<br>Veran
+            </aside>
+        </article>
+
+        <!-- Acte 9 -->
+        <article class="acte" data-ana="peste">
+            <div class="corps">
+                L'an que dessus et le deux octobre est decedé du /<br>
+                mal contagieux Esprit André Goyran fils de Joseph dit /<br>
+                Quiden âgé de cinq ans quatre mois et a eté enseveli dans /<br>
+                la terre de <span class="abbr" title="Développement : Monsieur">M</span> l'abbé de Thomassin au dessus des /<br>
+                Jassels de Goyrans. <span class="signed">Aubert, curé</span>.
+            </div>
+            <aside class="marge">
+                Mort /<br>Esprit /<br>André /<br>Goyran
+            </aside>
+        </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COLONNE 2 : ÉDITION CRITIQUE MODERNISÉE                             -->
+    <!-- =================================================================== -->
+    <section class="colonne modernisee">
+        <h2>2. Édition critique modernisée</h2>
+        <div class="folio-header">
+            <span>En-tête : <em>Tempus pestilentie</em> (« Temps de peste »)</span>
+            <span>Papier timbré : Généralité d'Aix</span>
+        </div>
+
+        <!-- Acte 1 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 1 — 1720-09-17
+                <span class="badge-lieu">Cimetière paroissial</span>
+            </div>
+            <div class="corps">
+                L'an mil sept cent vingt et le dix sept septembre est décédé <span class="persName">Jean Goyran dit Seignor</span> âgé d'environ trente ans et a été enseveli dans le <span class="placeName">cimetiere de cette paroisse</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 2 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 2 — 1720-09-19
+                <span class="badge-lieu">Inhumation rurale (vigne)</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le dix neuf septembre est décédé <span class="persName">Joseph Perin</span> âgé de six mois et a été enseveli dans sa <span class="placeName">vigne près du puits</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 3 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 3 — 1720-09-22
+                <span class="badge-lieu">Inhumation rurale (vigne)</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt deux septembre morte <span class="persName">Marie Perin</span> âgée de trois ans sept mois et cinq jours et a été ensevelie dans la même <span class="placeName">vigne</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 4 -->
+        <article class="acte" data-ana="ordinaire">
+            <div class="acte-titre">
+                Acte n° 4 — 1720-09-24
+                <span class="badge-lieu">Cimetière paroissial</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt quatre septembre est décédée et a été ensevelie dans le <span class="placeName">cimetiere de cette paroisse</span> <span class="persName">Marie Rose Reynaud</span> fille de <span class="persName">Sieur Joseph Reynaud maître chirurgien</span> âgée de seize mois. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 5 -->
+        <article class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 5 — 1720-09-26
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt six septembre est décédé du mal contagieux <span class="persName">Joseph Goyran Caballon dit Job</span> âgé d'environ trente ans et a été enseveli dans sa <span class="placeName">vigne près du puits</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 6 -->
+        <article class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 6 — 1720-09-28
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le vingt huit septembre est décédé du mal contagieux <span class="persName">Jacques Perin</span> après avoir reçu les sacremens de l'Eglise âgé d'environ quarante cinq ans, et a été enseveli dans sa <span class="placeName">vigne près du puits</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 7 -->
+        <article class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 7 — 1720-09-30
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le trente septembre morte <span class="persName">Catherine Barbe dite Cucuronde</span> épouse de <span class="persName">Joseph Leirand Camus</span> âgée de cinquante cinq ans après avoir reçu les sacremens de l'Eglise et a été ensevelie dans la <span class="placeName">vigne au dessus de la glaciere</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 8 -->
+        <article class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 8 — 1720-09-30
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an et jour que dessus est décédé du mal contagieux <span class="persName">Antoine Veran</span> âgé de cinquante ans après avoir reçu les sacremens de l'Eglise et a été enseveli dans le <span class="placeName">ferrage allans a Fauconniere</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+
+        <!-- Acte 9 -->
+        <article class="acte" data-ana="peste">
+            <div class="acte-titre">
+                Acte n° 9 — 1720-10-02
+                <span class="badge-peste">Mal contagieux (Peste)</span>
+                <span class="badge-lieu">Inhumation rurale</span>
+            </div>
+            <div class="corps">
+                L'an que dessus et le deux octobre est décédé du mal contagieux <span class="persName">Esprit André Goyran</span> fils de <span class="persName">Joseph dit Quiden</span> âgé de cinq ans quatre mois et a été enseveli dans la <span class="placeName">terre de Monsieur l'abbé de Thomassin au dessus des Jassels de Goyrans</span>. <span class="signed">Aubert, curé</span>.
+            </div>
+        </article>
+    </section>
+
+</main>
+
+<script>
+    function setView(mode) {
+        const grid = document.getElementById('main-grid');
+        grid.className = 'container';
+        if (mode !== 'both') grid.classList.add(mode);
+
+        document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+        document.getElementById('btn-diplo').classList.toggle('active', mode === 'single-diplo');
+        document.getElementById('btn-mod').classList.toggle('active', mode === 'single-mod');
+    }
+
+    function filterActes(filter) {
+        const actes = document.querySelectorAll('.acte');
+        actes.forEach(acte => {
+            if (filter === 'all') {
+                acte.classList.remove('hidden');
+            } else {
+                acte.classList.toggle('hidden', acte.dataset.ana !== filter);
+            }
+        });
+        document.getElementById('btn-all').classList.toggle('active', filter === 'all');
+        document.getElementById('btn-peste').classList.toggle('active', filter === 'peste');
+    }
+</script>
+
+</body>
+</html>
